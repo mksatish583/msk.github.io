@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dr. [Your Name] — Researcher in Communication Networks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F8F5EF;
+      --cream-dark: #EDE9E0;
+      --ink: #1A1814;
+      --ink-mid: #3D3A34;
+      --ink-light: #7A766D;
+      --gold: #8B6914;
+      --gold-light: #C4A04A;
+      --gold-pale: #F3EDD8;
+      --white: #FFFFFF;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', 'Helvetica Neue', sans-serif;
+      --nav-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(248,245,239,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--cream-dark);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: calc(var(--nav-h) + 3rem) 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 42%; height: 100%;
+      background: var(--cream-dark);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; }
+    .hero-label {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero-name em { font-style: italic; font-weight: 300; color: var(--gold); }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid var(--gold-light);
+      color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-outline {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      border: 1px solid var(--ink-mid);
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 5vw; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-header { margin-bottom: 3.5rem; }
+    .section-num {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--cream-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+    .about-photo-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -10px; right: -10px;
+      width: 100%; height: 100%;
+      border: 1px solid var(--gold-light);
+      z-index: -1;
+    }
+    .about-text p {
+      color: var(--ink-mid);
+      margin-bottom: 1.2rem;
+      line-height: 1.85;
+    }
+    .about-meta {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--cream-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .meta-item label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+    .meta-item span { font-size: 0.9rem; color: var(--ink-mid); }
+
+    /* ── DIVIDER ── */
+    .ornament {
+      text-align: center;
+      padding: 1rem 0;
+      color: var(--gold-light);
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      letter-spacing: 0.5rem;
+    }
+
+    /* ── PUBLICATIONS ── */
+    #publications { background: var(--cream); }
+    .pub-list { display: flex; flex-direction: column; gap: 0; }
+    .pub-item {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--cream-dark);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 2rem;
+      align-items: start;
+    }
+    .pub-year {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      min-width: 50px;
+      padding-top: 0.1rem;
+    }
+    .pub-details {}
+    .pub-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+      line-height: 1.4;
+    }
+    .pub-authors {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      margin-bottom: 0.3rem;
+      font-style: italic;
+    }
+    .pub-venue {
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+    }
+    .pub-links { margin-top: 0.6rem; display: flex; gap: 1rem; }
+    .pub-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .pub-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--ink); }
+    #projects h2, #projects .section-num { color: var(--cream); }
+    #projects h2 em { color: var(--gold-light); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+    }
+    .project-card {
+      background: var(--ink-mid);
+      padding: 2.5rem 2rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+    .project-card:hover { background: #4a4640; }
+    .project-icon {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      line-height: 1;
+    }
+    .project-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .project-desc {
+      font-size: 0.88rem;
+      color: #9e998f;
+      line-height: 1.75;
+    }
+    .project-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid #5a5248;
+      padding: 0.25rem 0.7rem;
+    }
+
+    /* ── BLOG ── */
+    #blog { background: var(--white); }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      border-top: 2px solid var(--cream-dark);
+      padding-top: 1.5rem;
+    }
+    .blog-date {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .blog-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.7rem;
+      line-height: 1.35;
+    }
+    .blog-excerpt {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .read-more {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink-mid);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .read-more:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream-dark); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info p {
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .contact-row-icon {
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--gold);
+      min-width: 1rem;
+      padding-top: 0.15rem;
+    }
+    .contact-row-text label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.1rem;
+    }
+    .contact-row-text span, .contact-row-text a {
+      font-size: 0.9rem;
+      color: var(--ink-mid);
+      text-decoration: none;
+    }
+    .contact-row-text a:hover { color: var(--gold); }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: var(--white);
+      border: 1px solid #d8d3c9;
+      padding: 0.7rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { min-height: 120px; }
+    .btn-submit {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 2.5rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--cream-dark);
+      font-weight: 300;
+    }
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #5a5248;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7a766d;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .about-meta { grid-template-columns: 1fr; }
+      #hero::before { display: none; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">Firstname Lastname</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#projects">Research</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-label">PhD Researcher · Communication Networks</p>
+    <h1 class="hero-name">Firstname<br><em>Lastname</em></h1>
+    <p class="hero-desc">
+      Advancing the frontiers of optical wireless communications, IoT systems,
+      and next-generation communication networks at [University Name].
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Optical Wireless Communications</span>
+      <span class="tag">IoT Applications</span>
+      <span class="tag">Communication Networks</span>
+      <span class="tag">VLC / LiFi</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#publications" class="btn-primary">View Publications</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="section-num">01 · About</p>
+      <h2>Researcher &amp; <em>Scholar</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo">
+          Your photo here
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p>
+          Welcome. I am a PhD student and researcher specialising in communication
+          networks, optical wireless communications, and Internet of Things (IoT)
+          applications at [University Name], [Department].
+        </p>
+        <p>
+          My research explores the intersection of optical wireless technologies —
+          including Visible Light Communication (VLC) and LiFi — with emerging
+          IoT architectures and next-generation network design. I am passionate
+          about developing solutions that are energy-efficient, high-throughput,
+          and practically deployable.
+        </p>
+        <p>
+          Prior to my doctoral studies, I completed a [degree] in [field] at
+          [institution]. I have contributed to several funded research projects
+          and collaborate with international partners across academia and industry.
+        </p>
+        <div class="about-meta">
+          <div class="meta-item">
+            <label>Position</label>
+            <span>PhD Student / Researcher</span>
+          </div>
+          <div class="meta-item">
+            <label>Institution</label>
+            <span>[University Name]</span>
+          </div>
+          <div class="meta-item">
+            <label>Department</label>
+            <span>[Department Name]</span>
+          </div>
+          <div class="meta-item">
+            <label>Supervisor</label>
+            <span>Prof. [Supervisor Name]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="section-num">02 · Publications</p>
+      <h2>Selected <em>Works</em></h2>
+    </div>
+    <div class="pub-list">
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2025</div>
+        <div class="pub-details">
+          <p class="pub-title">Title of Your Most Recent Publication</p>
+          <p class="pub-authors">Lastname, F., Co-Author, A., &amp; Co-Author, B.</p>
+          <p class="pub-venue">IEEE Transactions on Communications · Vol. XX · No. X</p>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">DOI</a>
+            <a href="#" class="pub-link">BibTeX</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2024</div>
+        <div class="pub-details">
+          <p class="pub-title">Another Key Publication Title Goes Here</p>
+          <p class="pub-authors">Lastname, F., &amp; Co-Author, C.</p>
+          <p class="pub-venue">Optics Express · Vol. XX · No. X</p>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">DOI</a>
+            <a href="#" class="pub-link">BibTeX</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2023</div>
+        <div class="pub-details">
+          <p class="pub-title">Conference Paper Title — Presented at IEEE ICC 2023</p>
+          <p class="pub-authors">Lastname, F., Co-Author, D., &amp; Co-Author, E.</p>
+          <p class="pub-venue">IEEE International Conference on Communications · Rome</p>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">Slides</a>
+            <a href="#" class="pub-link">DOI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-year">2022</div>
+        <div class="pub-details">
+          <p class="pub-title">Earlier Journal Paper Title on IoT Network Architecture</p>
+          <p class="pub-authors">Lastname, F., Supervisor, P., &amp; Co-Author, F.</p>
+          <p class="pub-venue">IEEE Internet of Things Journal · Vol. XX · No. X</p>
+          <div class="pub-links">
+            <a href="#" class="pub-link">PDF</a>
+            <a href="#" class="pub-link">DOI</a>
+            <a href="#" class="pub-link">BibTeX</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS / RESEARCH -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="section-num" style="color: #c4a04a;">03 · Research</p>
+      <h2 style="color: var(--cream);">Current <em>Projects</em></h2>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">✦</div>
+        <p class="project-title">Optical Wireless Communications</p>
+        <p class="project-desc">
+          Investigating high-speed VLC and LiFi systems for indoor environments,
+          focusing on channel modelling, interference mitigation, and
+          multi-user access schemes.
+        </p>
+        <span class="project-tag">Ongoing</span>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">◈</div>
+        <p class="project-title">IoT Network Design</p>
+        <p class="project-desc">
+          Developing energy-efficient communication protocols and lightweight
+          architectures for large-scale IoT deployments in smart buildings
+          and industrial environments.
+        </p>
+        <span class="project-tag">Ongoing</span>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">◇</div>
+        <p class="project-title">Next-Gen Network Architecture</p>
+        <p class="project-desc">
+          Exploring heterogeneous network integration, resource allocation,
+          and cross-layer optimisation strategies for 6G and beyond communication
+          systems.
+        </p>
+        <span class="project-tag">Collaborative</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="section-num">04 · Blog &amp; News</p>
+      <h2>Thoughts &amp; <em>Updates</em></h2>
+    </div>
+    <div class="blog-grid">
+
+      <div class="blog-card reveal">
+        <p class="blog-date">May 2025</p>
+        <p class="blog-title">New Paper Accepted at IEEE Transactions</p>
+        <p class="blog-excerpt">
+          Excited to share that our latest work on optical wireless channel
+          characterisation has been accepted for publication. A thread on
+          the key findings…
+        </p>
+        <a href="#" class="read-more">Read more →</a>
+      </div>
+
+      <div class="blog-card reveal">
+        <p class="blog-date">February 2025</p>
+        <p class="blog-title">Attending IEEE ICC 2025 — Montreal</p>
+        <p class="blog-excerpt">
+          I will be presenting our recent work on IoT network optimisation
+          at ICC 2025. If you are attending, feel free to reach out to
+          arrange a meeting.
+        </p>
+        <a href="#" class="read-more">Read more →</a>
+      </div>
+
+      <div class="blog-card reveal">
+        <p class="blog-date">November 2024</p>
+        <p class="blog-title">A Beginner's Guide to VLC Channel Modelling</p>
+        <p class="blog-excerpt">
+          Visible light communication relies on accurate channel models.
+          In this post I walk through the fundamentals — from the Lambertian
+          source model to multi-reflection impulse responses.
+        </p>
+        <a href="#" class="read-more">Read more →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <p class="section-num">05 · Contact</p>
+      <h2>Get in <em>Touch</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p>
+          Whether you are a fellow researcher, prospective collaborator,
+          student, or industry professional — I welcome correspondence.
+          Do not hesitate to reach out.
+        </p>
+        <div class="contact-details">
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>Email</label>
+              <a href="mailto:your.email@university.ac">your.email@university.ac</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>Office</label>
+              <span>Room [XXX], [Building], [University]</span>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>ORCID</label>
+              <a href="https://orcid.org/0000-0000-0000-0000" target="_blank">0000-0000-0000-0000</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>Google Scholar</label>
+              <a href="#" target="_blank">Scholar Profile</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>LinkedIn</label>
+              <a href="#" target="_blank">linkedin.com/in/yourprofile</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-text">
+              <label>GitHub</label>
+              <a href="#" target="_blank">github.com/yourusername</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <!-- Simple mailto form — replace action with Formspree or Netlify Forms for real email -->
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Research collaboration, general enquiry…" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Your message…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Firstname Lastname</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Research</a>
+    <a href="#blog">Blog</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <span class="footer-copy">&copy; 2025 · Built with GitHub Pages</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+
+  // Form stub
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#8B6914';
+    e.target.reset();
+    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
